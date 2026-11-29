@@ -95,6 +95,7 @@ function updateWithHomebrew(env) {
   if (installed.status !== 0) return;
 
   const supportedCasks = new Set([
+    "juhnmayer/coflip/coflip",
     "lee-jonny/coflip/coflip",
     "lee-jonny/coflip/codex-shift",
     "willofi/codex-shift/coflip",

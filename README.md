@@ -104,23 +104,28 @@ npm run pack:mac
 Apple Silicon Mac에서 Homebrew로 설치하려면 아래 명령을 한 번 실행한다. DMG로 설치한 기존 앱이 있으면 먼저 종료하고 기존 `/Applications/Codex Shift.app`을 다른 폴더로 옮긴다. 프로필은 앱 외부에 저장된다.
 
 ```sh
-brew tap lee-jonny/coflip https://github.com/lee-jonny/coflip.git
-brew install --cask lee-jonny/coflip/coflip
+brew tap juhnmayer/coflip https://github.com/juhnmayer/coflip.git
+brew install --cask juhnmayer/coflip/coflip
 ```
 
-v0.4.3 이하에서 `codex-shift` cask로 설치한 경우, CoFlip을 종료하고 Homebrew에서 설치 기록을 새 이름으로 이전한 뒤 업데이트한다. 이미 `lee-jonny/coflip` tap을 등록했다면 첫 줄은 생략한다. 이전 `willofi/codex-shift` tap 때문에 `brew update`가 리디렉션 오류로 멈추면 `brew tap --custom-remote willofi/codex-shift https://github.com/lee-jonny/coflip.git`으로 원격 주소를 갱신한 뒤 다시 실행한다.
+기존 `lee-jonny/coflip` tap에서 설치한 경우 CoFlip을 종료한 뒤 새 tap을 등록하고, 새 출처로 먼저 업그레이드한다.
 
 ```sh
-brew tap lee-jonny/coflip https://github.com/lee-jonny/coflip.git
-brew update
-brew trust --cask lee-jonny/coflip/coflip
-brew migrate --cask lee-jonny/coflip/coflip
-HOMEBREW_NO_AUTO_UPDATE=1 brew upgrade --cask lee-jonny/coflip/coflip
+brew tap juhnmayer/coflip https://github.com/juhnmayer/coflip.git
+HOMEBREW_NO_AUTO_UPDATE=1 brew upgrade --cask juhnmayer/coflip/coflip
+brew list --cask --full-name
 ```
 
-`brew list --cask --full-name`에 `lee-jonny/coflip/coflip`이 표시되면 기존 `willofi/codex-shift` tap이 남아 있는 경우 `brew untap willofi/codex-shift`로 정리할 수 있다. CoFlip을 다시 열고 **설정**에서 버전을 확인한다.
+이미 같은 버전이면서 출처가 예전 이름이면 위의 `upgrade` 대신 `reinstall`을 사용한다. `brew list --cask --full-name`에 `juhnmayer/coflip/coflip`이 표시된 뒤에만 `brew untap lee-jonny/coflip`으로 이전 tap을 정리한다. 먼저 untap하면 해당 tap에서 설치한 앱이 제거될 수 있다.
 
-이후에는 `cxs update`를 사용한다. `cxs`를 쓰려면 **설정 → cxs 설치…**를 선택한다. 수동 설치용 DMG는 [최신 릴리스](https://github.com/lee-jonny/coflip/releases/latest)에서 받는다.
+아직 `codex-shift`라는 예전 cask 이름으로 설치되어 있다면 새 tap을 등록한 뒤, 업그레이드 전에 아래 두 명령으로 설치 기록의 이름을 이전한다. 이전 tap이 `willofi/codex-shift`였다면 새 출처를 확인한 뒤 그 이름으로 untap한다.
+
+```sh
+brew trust --cask juhnmayer/coflip/coflip
+brew migrate --cask juhnmayer/coflip/coflip
+```
+
+이후 `cxs update`를 사용할 수 있다. `cxs`를 쓰려면 **설정 → cxs 설치…**를 선택한다. 수동 설치용 DMG는 [최신 릴리스](https://github.com/juhnmayer/coflip/releases/latest)에서 받는다.
 
 This project is currently distributed without an Apple Developer ID certificate
 or Apple notarization. macOS therefore marks the app as quarantined after it is
