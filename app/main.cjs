@@ -82,11 +82,11 @@ function rebuildMenu() {
   const usageRows = hideInheritedUsage
     ? rows.filter(({ profile }) => profile.name !== core.EXISTING)
     : rows;
-  const usage = usageRows.filter(({ percent }) => percent !== null).slice(0, 2);
+  const usage = codexUsage.selectTrayUsage(usageRows);
   tray.setImage(createUsageIcon(nativeImage, usage));
   tray.setToolTip([
     "CoFlip · 기본 한도 잔여량",
-    ...usage.map(({ profile, percent }) => `${profileLabel(profile)} · ${Math.round(percent)}%`),
+    ...usage.map(({ profile, percent, state }) => `${profileLabel(profile)} · ${usageSummary(state, percent)}`),
   ].join("\n"));
 
   const showShortcuts = hasCodexDesktop || menuPreference(SHOW_TERMINAL_SHORTCUTS);

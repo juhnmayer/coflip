@@ -105,6 +105,10 @@ export function getUsageOverview(profiles, paths, selected) {
     .sort((first, second) => second.lastLaunchAt - first.lastLaunchAt);
 }
 
+export function selectTrayUsage(rows) {
+  return rows.filter(({ percent, lastLaunchAt }) => percent !== null || lastLaunchAt > 0).slice(0, 2);
+}
+
 export function deleteUsageState(profileName, paths) {
   deleteTerminalLaunch({ name: profileName }, paths);
   pendingRefresh.delete(path.join(paths.stateDir, profileName));

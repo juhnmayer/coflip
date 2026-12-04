@@ -30,6 +30,10 @@ function createUsageIcon(nativeImage, usage) {
   const barTop = usage.length === 1 ? 24 : 21;
   for (const [index, { percent }] of usage.entries()) {
     const y = barTop + index * 8;
+    if (percent === null) {
+      for (let x = 0; x < trackWidth; x += 4) draw(4 + x, y, 2, barHeight, 100);
+      continue;
+    }
     draw(4, y, trackWidth, barHeight, 76);
     draw(4, y, Math.round(trackWidth * percent / 100), barHeight, 255);
   }

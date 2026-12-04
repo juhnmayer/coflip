@@ -14,6 +14,7 @@ import {
   formatUsageTrayTitle,
   getUsageState,
   getUsageOverview,
+  selectTrayUsage,
   writeUsageStates,
   recordCodexLaunch,
   refreshUsageState,
@@ -266,4 +267,29 @@ test("lists a shared Codex home once and keeps alias launch history", async () =
     },
   });
   assert.deepEqual(queried, ["work", "personal"]);
+});
+
+test("keeps the recently used company profile visible when its usage probe fails", async () => {
+  const paths = testPaths();
+  const profiles = ["company", "@existing", "personal"].map(name => testProfile(paths, name));
+  const [company] = profiles;
+  for (const profile of profiles.slice(1)) {
+    await refreshUsageState(profile, paths, {
+      probe: async () => ({ status: "ok", limits: { primary: { usedPercent: 0 } } }),
+    });
+  }
+  recordCodexLaunch(company, paths);
+  await refreshUsageState(company, paths, {
+    probe: async () => { throw new Error("probe unavailable"); },
+  });
+
+  const rows = getUsageOverview(profiles, paths);
+  assert.deepEqual(
+    selectTrayUsage(rows).map(({ profile, percent }) => [profile.name, percent]),
+    [["company", null], ["@existing", 100]],
+  );
+  assert.deepEqual(
+    selectTrayUsage(rows.map(row => ({ ...row, lastLaunchAt: 0 }))).map(({ profile }) => profile.name),
+    ["@existing", "personal"],
+  );
 });
