@@ -1,6 +1,6 @@
 cask "coflip" do
-  version "0.4.5"
-  sha256 "3e677c38d8360da6ed00e9eb3912f51abd9cb53aed44dbd81cf5e093ff1b8ea3"
+  version "0.4.6"
+  sha256 "eb9d74fa98763600bfc143d0d2103029dbd622eb2d74d122aa557d25496eb7cf"
 
   url "https://github.com/juhnmayer/coflip/releases/download/v#{version}/CoFlip-#{version}-arm64.dmg"
   name "CoFlip"
